@@ -25,7 +25,7 @@ public class Insertion {
 
         for (int i = 1; i < n; i++) {
             iteraciones++;
-            int llave = array[i]; 
+            int metodo = array[i]; 
             int j = i - 1;        
 
             System.out.print("I" + iteraciones + "\t");
@@ -35,33 +35,33 @@ public class Insertion {
             while (j >= 0) {
                 comparaciones++;
                 
-                boolean condicion = false;
-                if (asc == true) {
-                    if (array[j] > llave) { condicion = true; }
+                boolean condicion = false ;
+                if (asc ) {
+                    if (array[j] > metodo) { condicion = true; }
                 } else {
-                    if (array[j] < llave) { condicion = true; }
+                    if (array[j] < metodo) { condicion = true; }
                 }
 
 
                 System.out.print("\t"); 
                 
-                for (int k = 0; k < j; k++) {
+                for (int y = 0; y < j; y++) {
                     System.out.print("\t");
                 }
                 
-                System.out.print(llave + "\t" + array[j]);
+                System.out.print(metodo + "\t" + array[j]);
                 
-                for (int k = j + 2; k < n; k++) {
+                for (int y = j + 2; y < n; ++y) {
                     System.out.print("\t");
                 }
 
-                String mensajeCambio = "no";
-                if (condicion == true) { mensajeCambio = "si"; }
+                String mensaje = "no";
+                if (condicion) { mensaje = "si"; }
                 
-                System.out.print("\t\ta=" + j + " b=" + (j + 1) + " [a]=" + array[j] + " [b]=" + llave + " cambio=" + mensajeCambio);
+                System.out.print("\t\ta=" + j + " b=" + (j + 1) + " [a]=" + array[j] + " [b]=" + metodo + " cambio =" + mensaje);
                 System.out.println(); 
 
-                if (condicion == true) {
+                if (condicion) {
                     array[j + 1] = array[j];
                     cambios++;
                     j--;
@@ -69,15 +69,16 @@ public class Insertion {
                     break;
                 }
             }
-            array[j + 1] = llave;
+            array[j + 1] = metodo;
             System.out.println(); 
         }
 
-        System.out.println("---------------------------------------------------------");
-        System.out.print("RESULTADO FINAL: ");
+        System.out.println("Arreglo final ");
         imprimir(array);
         System.out.println("\nCOMPARACIONES: " + comparaciones );
         System.out.println("ITERACIONES: " + iteraciones );
         System.out.println("CAMBIOS: " + cambios);
+        System.out.println();
+
     }
 }

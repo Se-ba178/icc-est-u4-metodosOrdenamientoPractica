@@ -26,9 +26,9 @@ public class Shell {
             
             for (int i = gap; i < n; i++) {
                 iteraciones++;
-                int llave = array[i];
+                int metodoShe = array[i];
                 int j = i;
-                boolean esPrimeraComp = true;
+                boolean primerComparacion = true;
 
                 System.out.println(); 
 
@@ -37,31 +37,31 @@ public class Shell {
                     
                     boolean condicion = false;
                     if (asc) {
-                        if (array[j - gap] > llave) condicion = true;
+                        if (array[j - gap] > metodoShe) condicion = true;
                     } else {
-                        if (array[j - gap] < llave) condicion = true;
+                        if (array[j - gap] < metodoShe) condicion = true;
                     }
 
-                    if (esPrimeraComp) {
+                    if (primerComparacion) {
                         System.out.print("I" + iteraciones + "\t");
                         imprimir(array);
                         //Espacios
                         System.out.print(" ");
                         
-                        String mensajeCambio = "no";
-                        if (condicion) mensajeCambio = "si";
+                        String mensaje = "no";
+                        if (condicion) mensaje = "si";
 
                         System.out.println("gap=" + gap + " a=" + (j - gap) + " b=" + j + 
-                                           " [a]=" + array[j - gap] + " [b]=" + llave + " cambio=" + mensajeCambio);
+                                           " [a]=" + array[j - gap] + " [b]=" + metodoShe + " cambio=" + mensaje);
                         
-                        esPrimeraComp = false;
+                        primerComparacion = false;
                     } else {
                         
                         System.out.print("\t"); 
                         
-                        for (int k = 0; k < n; k++) {
+                        for (int k = 0; k < n; ++k) {
                             if (k == j - gap) {
-                                System.out.print(llave + "\t"); 
+                                System.out.print( metodoShe + "\t"); 
                             } else if (k == j) {
                                 System.out.print(array[j - gap] + "\t"); 
                             } else {
@@ -71,11 +71,11 @@ public class Shell {
                         
                         System.out.print(" ");
                         
-                        String mensajeCambio = "no";
-                        if (condicion) mensajeCambio = "si";
+                        String mensaje = "no";
+                        if (condicion) mensaje = "si";
 
                         System.out.println("gap=" + gap + " a=" + (j - gap) + " b=" + j + 
-                                           " [a]=" + array[j - gap] + " [b]=" + llave + " cambio=" + mensajeCambio);
+                                           " [a]=" + array[j - gap] + " [b]=" + metodoShe + " cambio=" + mensaje);
                     }
 
                     if (condicion) {
@@ -86,12 +86,11 @@ public class Shell {
                         break;
                     }
                 }
-                array[j] = llave;
+                array[j] = metodoShe;
             }
         }
 
-        System.out.println("\n---------------------------------------------------------");
-        System.out.print("RESULTADO FINAL: ");
+        System.out.println("Arreglo final ");
         imprimir(array);
         System.out.println("\nCOMPARACIONES: " + comparaciones);
         System.out.println("ITERACIONES: " + iteraciones);
